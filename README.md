@@ -85,7 +85,7 @@ The quickest way is to open the folder in a coding agent and paste the prompt fr
    | `REPORT_CURRENCY` | Three letters, or empty. Only a label: nothing is converted |
    | `DRY_RUN` | `true` reads and adds up, but sends nothing and stores nothing |
 
-4. **Test, link and deploy.** Keep the existing `catalyst.json` if the CLI asks.
+4. **Test, link and deploy.** Check afterwards that the content of `catalyst.json` is unchanged. The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```bash
    npm ci
