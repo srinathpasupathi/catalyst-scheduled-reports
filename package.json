@@ -1,0 +1,12 @@
+{
+  "name": "catalyst-scheduled-reports",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "devDependencies": {
+    "@zcatalyst/auth": "1.0.1",
+    "@zcatalyst/datastore": "1.0.0",
+    "@zcatalyst/mail": "1.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "deployment": {
+    "name": "scheduled_report",
+    "stack": "node24",
+    "type": "job",
+    "env_variables": {
+      "REPORT_PERIOD": "daily",
+      "REPORT_TIMEZONE": "Asia/Kolkata",
+      "REPORT_FROM": "reports@example.com",
+      "REPORT_TO": "you@example.com",
+      "REPORT_CURRENCY": "INR",
+      "DRY_RUN": "true"
+    }
+  },
+  "execution": { "main": "index.js" }
+}
