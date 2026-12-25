@@ -124,10 +124,10 @@ A period that is not over yet is refused. A period that was already sent is not 
 
 - **A sale that is added late is missing.** The report covers the rows that exist when it runs. Start the cron some time after midnight if your data arrives with a delay.
 - **A table that changes during the run** can give a total that never existed at one moment. Data Store has no snapshot for a read in several pages.
-- **A SELECT returns at most 300 rows** and does not say that there are more. That is why the code reads pages until one is empty.
+- **A SELECT returns at most 300 rows by default** and does not say that there are more. That is why the code reads pages until one is empty.
 - **A conditional UPDATE is not a lock.** The right to send comes from the insert into the unique column `period_key`.
 - **One send call can deliver more than one copy.** If the connection breaks, the SDK sends the request again. The claim keeps other runs away, but it cannot prevent this.
-- **A job has 15 minutes.** The report stops without sending when less than a minute is left. For very large tables, keep totals for each day in a table of their own.
+- **A job has 15 minutes by default.** The report stops without sending when less than a minute is left. For very large tables, keep totals for each day in a table of their own.
 - **The time zone and the day are part of the setup.** If you change `REPORT_TIMEZONE`, a day that was already sent is not sent again with the new borders.
 - **A deploy replaces the environment variables** with the ones in `catalyst-config.json`. If you set `DRY_RUN` only in the console, the next deploy changes it back.
 - **Install with Node 22 or later.** On Node 20, a plain `npm install @zcatalyst/auth` silently gives you 0.0.4 instead of 1.0.1. This repo pins exact versions.
@@ -137,6 +137,10 @@ A period that is not over yet is refused. A period that was already sent is not 
 - You want charts, filters and reports that people build themselves. Use a reporting tool such as Zoho Analytics.
 - You send to many people or to customers. This sends one internal email to at most 10 addresses, with no unsubscribe link.
 - An invoice or a legal deadline depends on the email. Then you need a check that it really arrived.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 
